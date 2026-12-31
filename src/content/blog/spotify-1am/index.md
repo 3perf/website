@@ -15,7 +15,11 @@ _This is a shareable version of [an X thread](https://twitter.com/iamakulov/stat
 
 Oh look, my favorite app Spotify being slow!
 
-https://twitter.com/geoffreylitt/status/1521971476965969920
+:::tweet{author="geoffreylitt" id="1521971476965969920" date="2022-05-04T21:54:11Z"}
+Not to pick on Spotify in particular, but it's interesting how slow some "desktop apps" to do things like switch between playlists that are already loaded on my machine. Feels more like a "website" than an "app"
+
+::video{src="./1521971476965969920.webm" poster="./1521971476965969920.jpg" width="1006" height="720" alt="Switching between already loaded playlists in the Spotify desktop app."}
+:::
 
 Also it’s 1 am meaning it’s the best time to do some performance profiling.
 

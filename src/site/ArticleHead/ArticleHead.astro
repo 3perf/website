@@ -1,0 +1,93 @@
+---
+import { site } from '../config';
+import { DEFAULT_AUTHOR, type AuthorFields } from '../author';
+
+interface Props {
+  title: string;
+  socialTitle?: string;
+  description?: string;
+  image?: string;
+  author?: AuthorFields;
+  date: { published: Date; modified: Date };
+  url?: string;
+  talk?: boolean;
+}
+
+const {
+  title,
+  socialTitle = title,
+  description,
+  image: imagePath,
+  date,
+  author = DEFAULT_AUTHOR,
+  url = new URL(Astro.url.pathname, site.siteUrl).href,
+  talk,
+} = Astro.props;
+
+const image = imagePath && new URL(imagePath, site.siteUrl).href;
+---
+
+<title>{title} · {site.title}</title>
+<link rel="canonical" href={url} />
+{description && <meta name="description" content={description} />}
+
+<meta itemprop="name" content={title} />
+{description && <meta itemprop="description" content={description} />}
+
+<meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:title" content={socialTitle} />
+{description && <meta name="twitter:description" content={description} />}
+<meta name="twitter:site" content={'@' + site.twitterId} />
+<meta name="twitter:creator" content={'@' + author.twitterId} />
+
+<meta property="og:title" content={socialTitle} />
+{description && <meta property="og:description" content={description} />}
+<meta property="og:site_name" content={site.title} />
+<meta property="og:url" content={url} />
+<meta property="og:type" content="article" />
+
+{image && (
+  <>
+    <meta name="image" content={image} />
+    <meta itemprop="image" content={image} />
+    <meta name="twitter:image:src" content={image} />
+    <meta property="og:image" content={image} />
+  </>
+)}
+
+<meta property="fb:admins" content={author.facebookId} />
+<meta property="article:author" content={author.name} />
+<meta
+  property="article:published_time"
+  content={date.published.toISOString()}
+/>
+<meta property="article:modified_time" content={date.modified.toISOString()} />
+
+{talk && (
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: title,
+      description,
+      image,
+      author: { '@type': 'Person', name: author.name, url: author.link },
+      publisher: {
+        '@type': 'Organization',
+        name: site.title,
+        url: 'https://3perf.com',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://3perf.com/3perf-logo-black-raster.png',
+          width: 1500,
+          height: 1500,
+        },
+      },
+      datePublished: date.published.toISOString(),
+      dateModified: date.modified.toISOString(),
+      mainEntityOfPage: { '@type': 'WebPage', url },
+    }).replaceAll('<', '\\u003c')}
+  />
+)}

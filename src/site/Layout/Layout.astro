@@ -1,0 +1,60 @@
+---
+import '@fontsource/fira-code/latin-600.css';
+import '@fontsource/fira-code/latin-400.css';
+import '@fontsource-variable/bricolage-grotesque/standard.css';
+import './Layout.module.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      href="/rss.xml"
+      title="PerfPerfPerf Blog"
+    />
+
+    <slot name="head" />
+
+    {import.meta.env.PROD && (
+      <script
+        is:inline
+        src="https://cdn.usefathom.com/script.js"
+        data-site="EIKSECOJ"
+        data-excluded-domains="localhost,127.0.0.1"
+        defer
+      ></script>
+    )}
+
+    <script is:inline type="speculationrules">
+      {
+        "prefetch": [
+          {
+            "where": {
+              "href_matches": [
+                "/",
+                "/blog/*/",
+                "/talks/*/",
+                "/workshops/",
+                "/legal/*/"
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+    <slot />
+  </body>
+</html>

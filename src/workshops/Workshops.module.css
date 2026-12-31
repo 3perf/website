@@ -1,0 +1,175 @@
+.background {
+  min-height: 100vh;
+  background-color: #111;
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  color: white;
+  --link-color: white;
+  --link-border-color: rgba(255, 255, 255, 0.25);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-size: 20px;
+
+  @media (max-width: 768px) {
+    font-size: 16px;
+  }
+}
+
+.nav {
+  margin-top: 24px;
+  margin-bottom: 48px;
+  font-size: 16px;
+}
+
+.header {
+  margin: 0 0 24px;
+  font-size: 3em;
+  line-height: 1.2;
+  font-weight: 900;
+  color: var(--yellow);
+}
+
+.footerContainer {
+  margin-top: auto;
+}
+
+.mailchimpSubscribe {
+  margin-top: 40px;
+  max-width: 600px;
+  padding: 16px 24px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.footer {
+  margin-top: 64px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.textMaxWidthWrapper {
+  max-width: 60ch;
+}
+
+.marquee {
+  line-height: 1.05;
+}
+
+.keywords {
+  margin: 0 0 48px;
+  font-size: 40px;
+  color: #222;
+  font-weight: 900;
+  display: flex;
+  flex-direction: column;
+
+  @media (min-width: 769px) {
+    margin: 0 0 96px;
+    font-size: 80px;
+  }
+}
+
+.photoImage {
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.blockquote {
+  position: relative;
+
+  &::before {
+    content: '“';
+    position: absolute;
+    color: #555;
+    font-size: 60px;
+    z-index: 0;
+    font-weight: 900;
+    top: -25px;
+    left: -20px;
+  }
+
+  p {
+    position: relative;
+  }
+
+  footer {
+    margin-top: 8px;
+  }
+}
+
+.figureContainer {
+  display: grid;
+  margin: 48px auto;
+  padding: 0 20px;
+  gap: 48px 64px;
+  max-width: 1400px;
+  width: 100%;
+
+  figure,
+  blockquote {
+    margin: 0;
+  }
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'image1 image2'
+    'image1 quote';
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 3fr 2fr;
+    column-gap: 48px;
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 3fr 2fr;
+    grid-template-areas:
+      'image1 image1'
+      'quote image2';
+    column-gap: 32px;
+  }
+
+  @media (max-width: 425px) {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'image1'
+      'quote'
+      'image2';
+  }
+
+  > :nth-child(1) {
+    grid-area: image1;
+  }
+
+  > :nth-child(2) {
+    grid-area: image2;
+    margin-top: -32px;
+
+    @media (max-width: 768px) {
+      margin-top: -16px;
+    }
+  }
+
+  > :nth-child(3) {
+    grid-area: quote;
+  }
+
+  figcaption,
+  footer {
+    font-size: 16px;
+
+    @media (max-width: 1024px) {
+      font-size: 13px;
+    }
+  }
+
+  .blockquote {
+    @media (max-width: 1024px) {
+      font-size: 16px;
+    }
+  }
+}

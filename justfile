@@ -1,8 +1,5 @@
 dev:
-    yarn develop
-
-build-locally:
-    yarn build-locally
+    yarn dev
 
 build:
     yarn build

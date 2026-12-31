@@ -1,0 +1,93 @@
+.nav {
+  margin-top: 24px;
+  margin-bottom: 56px;
+  font-size: 16px;
+}
+
+.header {
+  margin-bottom: 40px;
+}
+
+.relatedLinks {
+  margin: 48px 0 0 -24px;
+  padding: 16px 24px 16px;
+  width: fit-content;
+  background: var(--light-yellow);
+  border-radius: 4px;
+}
+
+.title {
+  margin: 0;
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1;
+
+  @media (max-width: 768px) {
+    font-size: 40px;
+  }
+}
+
+.footer {
+  margin-top: 48px;
+  margin-bottom: 16px;
+}
+
+.content {
+  font-family: system-ui, sans-serif;
+  max-width: 600px;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Bricolage Grotesque Variable', sans-serif;
+    margin-top: 2em;
+  }
+
+  h1 {
+    font-size: 32px;
+    font-weight: 900;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  ol,
+  ul {
+    margin: 0;
+    padding-left: 32px;
+  }
+
+  /* Duplicating the class to increase specificity */
+  p + :global(.list_compact.list_compact) {
+    margin-top: 8px;
+  }
+
+  :global(.list_compact) li + li {
+    margin-top: 0;
+  }
+
+  /* A spread list keeps its nested lists spread too. */
+  :global(.list_spread) li + li {
+    margin-top: 16px;
+  }
+
+  *:is(p, :global(.code-block), ul, ol) + *:is(p, :global(.code-block), ul, ol) {
+    margin-top: 16px;
+  }
+
+  blockquote {
+    margin: 16px 0 32px -24px;
+    font-family: 'Bricolage Grotesque Variable', sans-serif;
+    padding: 16px 24px 16px;
+    background: var(--light-yellow);
+    border-radius: 4px;
+  }
+}

@@ -1,0 +1,32 @@
+---
+import Layout from '../../site/Layout/Layout.astro';
+import layout from '../../site/Layout/Layout.module.css';
+import styles from '../../talks/Talks.module.css';
+import Footer from '../../site/Footer/Footer';
+import Nav from '../../site/Nav/Nav';
+import localStyles from '../../talks/quick-apps/QuickApps.module.css';
+---
+
+<Layout>
+  <Fragment slot="head">
+    <title>Building quick apps in 2019 · PerfPerfPerf</title>
+    <meta property="og:url" content="https://3perf.com/talks/quick-apps/" />
+  </Fragment>
+
+  <div class={layout.pageWidth}>
+    <Nav className={styles.nav} />
+
+    <iframe
+      class={localStyles.iFrame}
+      src="https://onedrive.live.com/embed?cid=A2820C2EF7555CB4&amp;resid=A2820C2EF7555CB4%211660501&amp;authkey=AHqpMrgQkHFQKdQ&amp;em=2&amp;wdAr=1.7777777777777777"
+      width="962px"
+      height="565px"
+      style={{ border: 0 }}
+    >
+      This is an embedded <a target="_blank" rel="noreferrer" href="https://office.com">Microsoft Office</a>
+      presentation, powered by <a target="_blank" rel="noreferrer" href="https://office.com/webapps">Office Online</a>.
+    </iframe>
+
+    <Footer className={styles.footer} />
+  </div>
+</Layout>

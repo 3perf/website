@@ -1,0 +1,67 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Layout from '../../site/Layout/Layout.astro';
+import ArticleHead from '../../site/ArticleHead/ArticleHead.astro';
+import Nav from '../../site/Nav/Nav';
+import Footer from '../../site/Footer/Footer';
+import MailchimpSubscribe from '../../site/MailchimpSubscribe/MailchimpSubscribe';
+import { DEFAULT_AUTHOR } from '../../site/author';
+import authorPhoto from './iamakulov.jpg';
+import { picture } from '../../images/picture';
+import layout from '../../site/Layout/Layout.module.css';
+import styles from '../Talks.module.css';
+import TalkHeader from '../TalkHeader/TalkHeader';
+import TalkMeta from '../TalkMeta/TalkMeta';
+
+interface Props {
+  metadata: ComponentProps<typeof ArticleHead>;
+  cover: ImageMetadata;
+  title: string;
+  subtitle?: string;
+}
+
+const { metadata, cover, title, subtitle } = Astro.props;
+const author = {
+  ...DEFAULT_AUTHOR,
+  imageData: await picture(authorPhoto, { height: 24 }),
+};
+
+const hasVenues = Astro.slots.has('presentedAt');
+---
+
+<Layout>
+  <ArticleHead slot="head" talk {...metadata} />
+
+  <div class={layout.pageWidth}>
+    <Nav className={styles.nav} />
+
+    <TalkHeader
+      imageData={await picture(cover, { width: 800 })}
+      title={title}
+      subtitle={subtitle}
+    >
+      <slot name="description" />
+    </TalkHeader>
+
+    {hasVenues && (
+      <TalkMeta author={author}>
+        <slot name="presentedAt" />
+      </TalkMeta>
+    )}
+
+    <div class={styles.slides}>
+      <slot />
+    </div>
+
+    <TalkMeta
+      author={hasVenues ? undefined : author}
+      lastUpdatedDate={metadata.date.modified}
+    />
+
+    <div class={styles.footnote}>
+      <MailchimpSubscribe text="Performance articles, case studies, and more. A new email every once in a while:" />
+    </div>
+
+    <Footer className={styles.footer} />
+  </div>
+</Layout>

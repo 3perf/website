@@ -1,0 +1,101 @@
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin: 0 -8px -8px;
+  font-family: system-ui, sans-serif;
+
+  > * {
+    margin: 8px;
+  }
+}
+
+.imageWrapper {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  border: thin solid transparent;
+
+  &::before {
+    content: '#';
+    position: absolute;
+    top: -30px;
+    left: -135px;
+    /* Keep the link hovered as you move across the gap to the #. */
+    width: 180px;
+    height: 120px;
+    text-align: center;
+    line-height: 120px;
+    color: #ccc;
+    font-family: 'Bricolage Grotesque Variable', sans-serif;
+    font-size: 60px;
+    font-weight: bold;
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+    transition: all 0.15s ease-out;
+  }
+
+  &:hover,
+  &:focus,
+  &:active {
+    &::before {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+      transition: none;
+    }
+  }
+
+  > * {
+    width: 100%;
+  }
+
+  &.heading {
+    @media (min-width: 769px) {
+      max-width: 700px;
+    }
+
+    @media (max-width: 768px) {
+      margin: 0 -20px;
+      width: calc(100% + 20px * 2);
+      max-width: none;
+    }
+  }
+
+  &.bordered {
+    border-color: #ccc;
+  }
+}
+
+.text {
+  flex: 1 1 300px;
+  margin-top: calc(10px + 4px);
+  word-break: break-word;
+
+  > pre > code {
+    display: block;
+    padding: 4px 8px;
+    margin: 0 -8px;
+    white-space: pre-wrap;
+  }
+
+  /* Make the lists more compact on mobile */
+  @media (max-width: 768px) {
+    > ol,
+    > ul {
+      padding-left: 32px;
+    }
+  }
+
+  &.heading {
+    @media (min-width: 769px) {
+      font-size: 1.25em;
+    }
+  }
+}
+
+.slideImage {
+  display: block;
+}

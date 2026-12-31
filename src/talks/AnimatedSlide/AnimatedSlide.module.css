@@ -1,0 +1,53 @@
+.container {
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+.controls {
+  margin-top: 4px;
+}
+
+.controlButton {
+  display: flex;
+  align-items: center;
+  --link-color: black;
+  --link-border-color: rgba(0, 0, 0, 0.25);
+  border: 1px solid;
+  color: var(--link-color);
+  text-decoration: none;
+  cursor: pointer;
+  border-bottom: 1px solid;
+  border-color: var(--link-border-color);
+  transition:
+    color 0.25s ease-out,
+    border-color 0.25s ease-out;
+  margin-left: 2px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: white;
+  font-size: 13px;
+
+  &:hover,
+  &:active {
+    color: var(--link-active-color);
+    border-color: var(--link-active-border-color);
+    transition: none;
+  }
+
+  &:focus {
+    border-color: var(--link-active-border-color);
+  }
+
+  svg {
+    width: 16px;
+    margin-right: 4px;
+  }
+}
+
+.controlButton span:not([hidden]) {
+  display: flex;
+  align-items: center;
+}

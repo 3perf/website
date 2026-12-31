@@ -1,0 +1,39 @@
+---
+import TalkLayout from '../../talks/TalkLayout/TalkLayout.astro';
+import Slides from '../../talks/react-concurrency/Slides';
+import titleImage from '../../talks/react-concurrency/cover.png';
+import socialCoverUrl from '../../talks/react-concurrency/cover.png?url';
+
+const metadata = {
+  title:
+    'React Concurrency, Explained: What useTransition and Suspense Hydration Actually Do',
+  description:
+    'Concurrent rendering: how it helps with performance, how it works under the hood, and why Vue.js/Preact refused to ship anything similar',
+  url: 'https://3perf.com/talks/react-concurrency/',
+  image: socialCoverUrl,
+  date: { published: new Date('2022-09-29'), modified: new Date('2022-12-08') },
+};
+---
+
+<TalkLayout
+  metadata={metadata}
+  cover={titleImage}
+  title="React Concurrency, Explained"
+  subtitle="What useTransition and Suspense Hydration Actually Do"
+>
+  <p slot="description">
+    In this talk, let’s peek under the hood of React 18’s{' '}
+    <code>useTransition</code> and <code>&lt;Suspense&gt;</code>, see how they
+    work, and figure out what drawbacks they have (there’s no free lunch!).
+  </p>
+
+  <Fragment slot="presentedAt">
+    <a href="https://smashingconf.com/freiburg-2022/schedule/#day2-ivan-akulov">
+      Smashing Conf
+    </a>, <a href="https://perfnow.nl/speakers#ivan">performance.now()</a>,
+    <a href="https://reactsummit.com/">React Summit</a>, and more
+  </Fragment>
+
+  <Slides />
+</TalkLayout>
+<script src="../../talks/AnimatedSlide/animation.ts"></script>

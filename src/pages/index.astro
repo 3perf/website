@@ -1,0 +1,70 @@
+---
+import Layout from '../site/Layout/Layout.astro';
+import layout from '../site/Layout/Layout.module.css';
+import photo from '../home/photo.jpg';
+import { site } from '../site/config';
+import styles from '../home/Home.module.css';
+import Footer from '../site/Footer/Footer';
+import MailchimpSubscribe from '../site/MailchimpSubscribe/MailchimpSubscribe';
+import Nav from '../site/Nav/Nav';
+import Image from '../images/Image/Image';
+import { LogoKind } from '../site/Logo/Logo';
+import facebookCoverUrl from '../home/facebook-cover.png?url';
+import { picture } from '../images/picture';
+import ContentList from '../home/ContentList/ContentList';
+
+const avatar = await picture(photo, { height: 24 });
+---
+
+<Layout>
+  <Fragment slot="head">
+    <title>Web Performance Talks, Articles and Tools | PerfPerfPerf</title>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="og:image" content={site.siteUrl + facebookCoverUrl} />
+  </Fragment>
+
+  <div class={styles.background}>
+    <div class={layout.pageWidth}>
+      <Nav className={styles.nav} lightLinks logoKind={LogoKind.White} home />
+
+      <h1 class={styles.header}>Web Performance, Explained</h1>
+      <p>
+        React and Core Web Vitals writing from{' '}
+        <a class={styles.nameLink} href="https://iamakulov.com">
+          <Image className={styles.avatarImage} imageData={avatar} alt="" />{' '}
+          <span class={styles.name}>Ivan Akulov</span>
+        </a>, a web performance engineer and a Google Developer Expert.
+      </p>
+
+      <p>
+        Backed by {new Date().getFullYear() - 2017} years of doing performance
+        work with Framer, Polymarket, Google, and many more companies.
+      </p>
+
+      <ContentList />
+
+      <MailchimpSubscribe
+        className={styles.mailchimpSubscribe}
+        text="Performance articles, case studies, and more. An email every once in a while:"
+      />
+
+      <Footer className={styles.footer} license={false} />
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const logo = document.querySelector('[data-home-logo]');
+
+  function animateLogo() {
+    logo?.querySelectorAll('#perf-letters path').forEach((letter, index) => {
+      letter.animate(
+        { transform: ['translateY(0)', 'translateY(-3px)', 'translateY(0)'] },
+        { duration: 150, easing: 'ease-in-out', delay: index * 30 },
+      );
+    });
+  }
+
+  logo?.addEventListener('mouseenter', animateLogo);
+  logo?.addEventListener('click', animateLogo);
+</script>

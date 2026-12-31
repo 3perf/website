@@ -1,6 +1,6 @@
 [build]
-publish = "public"
-functions = "functions"
+command = "yarn build"
+publish = "dist"
 
-[[plugins]]
-package = "@netlify/plugin-gatsby"
+[build.environment]
+NODE_VERSION = "24"

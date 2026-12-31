@@ -1,0 +1,36 @@
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  gap: 16px 24px;
+  list-style-type: none;
+}
+
+.item {
+  margin: 0;
+}
+
+.itemLink {
+  display: block;
+  border: none;
+  width: min-content;
+}
+
+.label {
+  color: var(--link-color);
+  text-decoration: none;
+  cursor: pointer;
+  border-bottom: 1px solid;
+  border-color: var(--link-border-color);
+  transition:
+    color 0.25s ease-out,
+    border-color 0.25s ease-out;
+
+  .itemLink:hover &,
+  .itemLink:focus &,
+  .itemLink:active & {
+    color: var(--link-active-color);
+    border-color: var(--link-active-border-color);
+    transition: none;
+  }
+}

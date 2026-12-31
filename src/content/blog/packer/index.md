@@ -24,7 +24,7 @@ date:
 
 Back in 2018, when doing a performance audit for a client, I stumbled upon an unusually-looking piece of code:
 
-```javascript{wordWrap: true}
+```javascript wrap
 /*!
  * Head JS
  * Copyright       Tero Piirainen
@@ -50,10 +50,7 @@ Packer is a JavaScript minifier made by Dean Edwards, and it appears to be one o
 
 A typical minifier compresses code by [removing whitespace, shortening variable names](https://esbuild.github.io/try/#dAAwLjI0LjIALS1taW5pZnkAZnVuY3Rpb24gc3VtKC4uLmFyZ3MpIHsKICBsZXQgcmVzdWx0ID0gMDsKICBmb3IgKGNvbnN0IGkgb2YgYXJncykgcmVzdWx0ICs9IGk7CiAgcmV0dXJuIHJlc3VsdDsKfQoKc3VtKDEsIDIsIDMp), and other similar tricks. Packer, however, does something completely different. How does it work?
 
-```toc
-# This code block gets replaced with the TOC
-header: Contents
-```
+::toc
 
 # How Does Packer Work?
 
@@ -75,7 +72,7 @@ console.log(sum(10, 20, 30))
 then check “Base62 encode” and click “Pack”, you’ll get code that starts exactly like the one from the beginning of this article:
 
 <!-- prettier-ignore -->
-```javascript{wordWrap: true}
+```javascript wrap
 eval(function(p,a,c,k,e,r){e=function(c){return c.toString(a)};if(!''.replace(/^/,String)){while(c--)r[e(c)]=k[c]||e(c);k=[function(e){return r[e]}];e=function(){return'\\w+'};c=1};while(c--)if(k[c])p=p.replace(new RegExp('\\b'+e(c)+'\\b','g'),k[c]);return p}('6 4(2){5 3=0;7(5 1=0;1<2.8;++1)3+=2[1];9 3}a.b(4(c,d,e))',15,15,'|i|arguments|result|sum|var|function|for|length|return|console|log|10|20|30'.split('|'),0,{}))
 ```
 
@@ -134,7 +131,7 @@ and try to understand what each of its parts does:
 
 - **Argument 1 (`p`)**
 
-  ```javascript{wordWrap: true}
+  ```javascript wrap
   /* p = */ '6 4(2){5 3=0;7(5 1=0;1<2.8;++1)3+=2[1];9 3}a.b(4(c,d,e))';
   ```
 
@@ -212,7 +209,7 @@ and try to understand what each of its parts does:
 
   Finally, this is the _runtime_ of Packer. It takes the minified code (<code>"6 4(2){5 3=0;<wbr />7(5 1=0;1<2.8;++1)<wbr />3+=2[1];<wbr />9 3}<wbr />a.b(4(c,d,e))"</code>) and the list of keywords (<code>"|i<wbr />|arguments<wbr />|result<wbr />|sum<wbr />|var<wbr />|function<wbr />|for<wbr />|length<wbr />|return<wbr />|console<wbr />|log<wbr />|10<wbr />|20<wbr />|30"</code>) – and replaces each identifier in the first string with the corresponding keyword from the second string. Once it’s done, it returns the unminified code string:
 
-  ```javascript{wordWrap: true}
+  ```javascript wrap
   'function sum(arguments){var result = 0;for(var i=0;i<arguments.length;++i)result+=arguments[i];return result;}console.log(sum(10, 20, 30))'
   ```
 

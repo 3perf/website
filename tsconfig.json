@@ -1,18 +1,10 @@
 {
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "src/**/*", "astro.config.ts"],
+  "exclude": ["dist"],
   "compilerOptions": {
-    "outDir": "./dist/",
-    "sourceMap": true,
-    "strict": true,
-    "module": "esnext",
-    "moduleResolution": "node",
-    "target": "esnext",
     "jsx": "react-jsx",
-    "lib": ["dom", "es2020"],
-    "esModuleInterop": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "allowJs": true,
-    "skipLibCheck": true
-  },
-  "include": ["./src/**/*", "gatsby-config.js"]
+    "jsxImportSource": "react",
+    "types": ["node"]
+  }
 }

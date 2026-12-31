@@ -1,0 +1,16 @@
+.credentials {
+  display: flex;
+  justify-content: space-between;
+}
+
+.legal {
+  max-width: 550px;
+  margin-top: 8px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.licenseName {
+  letter-spacing: 1px;
+}

@@ -1,0 +1,106 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import readingTime from 'reading-time';
+import Layout from '../../site/Layout/Layout.astro';
+import ArticleBody from '../../markdown/ArticleBody/ArticleBody.astro';
+import Nav from '../../site/Nav/Nav';
+import Footer from '../../site/Footer/Footer';
+import MailchimpSubscribe from '../../site/MailchimpSubscribe/MailchimpSubscribe';
+import RelatedTalks from '../../blog/RelatedTalks/RelatedTalks';
+import { resolveAuthor } from '../../site/author';
+import ArticleHead from '../../site/ArticleHead/ArticleHead.astro';
+import layout from '../../site/Layout/Layout.module.css';
+import prose from '../../markdown/Flow.module.css';
+import styles from '../../blog/Blog.module.css';
+
+export async function getStaticPaths() {
+  return (await getCollection('blog')).map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, alternativeTitles, description, socialImage, date } = post.data;
+const author = resolveAuthor(post.data.author);
+
+const format = (day: Date) =>
+  day.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+---
+
+<Layout>
+  <ArticleHead
+    slot="head"
+    title={alternativeTitles?.seo || title}
+    socialTitle={alternativeTitles?.social || title}
+    description={description}
+    image={socialImage?.src}
+    author={author}
+    date={date}
+  />
+
+  <div class={layout.pageWidth}>
+    <Nav className={styles.nav} />
+
+    <header class={styles.header}>
+      <h1 class={styles.title}>{title}</h1>
+      <div class={styles.topMeta}>
+        {readingTime(post.body ?? '').text} · Author:{' '}
+        <a href={author.link} rel="author">
+          {author.name}
+        </a>
+      </div>
+    </header>
+
+    <article class={styles.content}>
+      <div class={prose.flow}>
+        <ArticleBody entry={post}>
+          <Content />
+        </ArticleBody>
+      </div>
+    </article>
+
+    <div class={styles.bottomMeta}>
+      Published{' '}
+      <time datetime={date.published.toISOString()}>
+        {format(date.published)}
+      </time>
+      {+date.published !== +date.modified && (
+        <>
+          {' '}
+          · Last updated{' '}
+          <time datetime={date.modified.toISOString()}>
+            {format(date.modified)}
+          </time>
+        </>
+      )}
+    </div>
+
+    <MailchimpSubscribe
+      className={styles.mailchimpSubscribe}
+      text="Performance articles, case studies, and more. A new email every once in a while:"
+    />
+
+    <RelatedTalks className={styles.relatedTalks} />
+
+    <Footer className={styles.footer} />
+  </div>
+</Layout>
+
+<script>
+  import { formatPostDate } from '../../markdown/XPost/formatDate';
+
+  for (const time of document.querySelectorAll<HTMLTimeElement>('time[data-post-date]')) {
+    time.textContent = formatPostDate(time.dateTime, time.dataset.postDate === 'short');
+  }
+</script>

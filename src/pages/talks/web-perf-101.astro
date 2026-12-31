@@ -1,0 +1,25 @@
+---
+import TalkLayout from '../../talks/TalkLayout/TalkLayout.astro';
+import Slides from '../../talks/web-perf-101/Slides';
+import titleImage from '../../talks/web-perf-101/slides/index.png';
+import socialCoverUrl from '../../talks/web-perf-101/cover.png?url';
+
+const metadata = {
+  title: 'Web Performance 101: JS, CSS, HTTP, images & fonts',
+  description:
+    'Learn how (and why) to make your app faster by optimizing JS, CSS, images/fonts and other things',
+  url: 'https://3perf.com/talks/web-perf-101/',
+  image: socialCoverUrl,
+  date: { published: new Date('2018-10-25'), modified: new Date('2022-07-16') },
+};
+---
+
+<TalkLayout metadata={metadata} cover={titleImage} title="Web Performance 101">
+  <p slot="description">
+    This is an introduction to modern web loading performance. Learn why
+    performance is important, what performance optimizations exist, and which
+    tools can help you understand if your app is performing well.
+  </p>
+
+  <Slides />
+</TalkLayout>

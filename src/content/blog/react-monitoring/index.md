@@ -19,10 +19,7 @@ Say you just finished optimizing your React app and making every button click as
 
 Here’s how to do that.
 
-```toc
-# This code block gets replaced with the TOC
-header: Contents
-```
+::toc
 
 # No Ready-To-Go Solutions
 
@@ -95,7 +92,7 @@ This code will execute `measureInteraction()`, then open the compose pane, then 
 
 Compare this with e.g. `requestAnimationFrame`. A callback you pass into `requestAnimationFrame` executes either before “Recalculate styles & layout” or before “Paint”, depending on the browser. As a result, the measurement omits one or several parts of the browser’s processing:
 
-![{caption: "Tested with Chrome 101, Safari 15, Firefox 101. Chrome’s behavior <a href='https://medium.com/@paul_irish/requestanimationframe-scheduling-for-nerds-9c57f7438ef4'>matched Firefox’s one</a> as recently as a few months ago – but apparently, something has changed."}](./rAF.png)
+::image[Tested with Chrome 101, Safari 15, Firefox 101. Chrome’s behavior [matched Firefox’s one](https://medium.com/@paul_irish/requestanimationframe-scheduling-for-nerds-9c57f7438ef4) as recently as a few months ago – but apparently, something has changed.]{src="./rAF.png"}
 
 `setTimeout(..., 0)`, `Promise.resolve().then()` and other straightforward solutions also struggle from similar issues. See [“Accurately measuring layout on the web”](https://nolanlawson.com/2018/09/25/accurately-measuring-layout-on-the-web/) by Nolan Lawson for more.
 
@@ -132,7 +129,7 @@ const ComposeButton = () => {
 
 The challenge is that React Profiler measures only a part of the whole interaction:
 
-![{caption:"The highlighted function is <code>renderRootSync</code> – this is where React renders all components."}](./react-profiler.png)
+::image[The highlighted function is `renderRootSync` – this is where React renders all components.]{src="./react-profiler.png"}
 
 If you added an expensive `useLayoutEffect` or accidentally increased your layout costs twice, React Profiler just wouldn’t catch that.
 
@@ -251,7 +248,7 @@ observer.observe({ entryTypes: performanceEventsToTrack });
 
 In Chrome 102, [`event`](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceEventTiming) and [`longtask`](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceLongTaskTiming) entries look like this:
 
-![{caption:"This is as of Chrome 102 (Jun 2022). Other browsers lack some of these fields. In the future, more fields might be added: for example, <a href='https://chromestatus.com/feature/5674224959094784'><code>interactionId</code></a> was shipped just a few months ago."}](./event-and-long-task.png)
+::image[This is as of Chrome 102 (Jun 2022). Other browsers lack some of these fields. In the future, more fields might be added: for example, [`interactionId`](https://chromestatus.com/feature/5674224959094784) was shipped just a few months ago.]{src="./event-and-long-task.png"}
 
 In the above code, there’s a `sendEntryToDataWarehouse` function that sends events to the server. Here’s how it might look with Sentry:
 
@@ -316,7 +313,7 @@ In this case, you’ll need to do synthetic testing instead. Synthetic testing m
    For example, here’s how to measure how fast the Gmail’s “Compose” button is. Open Gmail → start a timespan recording → click the “Compose” button → stop the recording → read the _Interaction to Next Paint_ value:
    :::
 
-   ![{caption:"This is a human-readable Lighthouse report. In case you need to extract Interaction to Next Paint automatically, Lighthouse also returns data in the JSON format. See <a href='https://github.com/GoogleChrome/lighthouse/blob/master/docs/readme.md#using-programmatically'>“Using Lighthouse Programmatically”</a> for details."}](./timespans.png)
+   ::image[This is a human-readable Lighthouse report. In case you need to extract Interaction to Next Paint automatically, Lighthouse also returns data in the JSON format. See [“Using Lighthouse Programmatically”](https://github.com/GoogleChrome/lighthouse/blob/master/docs/readme.md#using-programmatically) for details.]{src="./timespans.png"}
 
 3. **Set up a virtual machine** that would run tests on demand. This might be a simple EC2 instance in AWS or a physical machine.
 
@@ -350,4 +347,6 @@ Not every experience was positive, though:
 
 Have your experience to add? Please share it in replies:
 
-<blockquote class="twitter-tweet"><p lang="en" dir="ltr">(Have you tried something like this in the past? Has it worked? Have you stumbled upon any pitfalls? Please share your experience ⬇️)</p>&mdash; Ivan Akulov 🇺🇦 (@iamakulov) <a href="https://twitter.com/iamakulov/status/1533885339168714752?ref_src=twsrc%5Etfw">June 6, 2022</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+:::tweet{author="iamakulov" id="1533885339168714752" date="2022-06-06T18:55:37Z"}
+(Have you tried something like this in the past? Has it worked? Have you stumbled upon any pitfalls? Please share your experience ⬇️)
+:::

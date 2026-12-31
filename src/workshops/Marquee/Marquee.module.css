@@ -1,0 +1,23 @@
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marqueeContainer {
+  max-width: 100%;
+}
+
+.marqueeAnimation {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee linear infinite;
+}
+
+.marqueeWrapper {
+  display: inline-block;
+}

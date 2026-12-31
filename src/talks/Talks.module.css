@@ -1,0 +1,75 @@
+.nav {
+  margin-top: 24px;
+  margin-bottom: 32px;
+  font-size: 16px;
+}
+
+.slides {
+  margin-top: 80px;
+}
+
+.slides .slide {
+  margin-top: 48px;
+
+  &[data-section] {
+    margin-top: 64px;
+  }
+}
+
+.blockImage {
+  display: block;
+}
+
+.slides .sectionHeader {
+  margin: 48px 0 12px;
+
+  + .slide {
+    margin-top: 0;
+  }
+}
+
+.blockquote {
+  margin: 24px 40px;
+  margin-right: 0;
+  font-style: italic;
+  font-size: 1.25em;
+}
+
+.footnote {
+  margin-top: 40px;
+  padding: 24px 32px 24px;
+  border-radius: 8px;
+  background: var(--light-yellow);
+  max-width: 600px;
+  border: 1px solid black;
+
+  mark {
+    background: var(--yellow);
+  }
+
+  a {
+    --link-color: black;
+    --link-border-color: rgba(0, 0, 0, 0.25);
+  }
+
+  @media (max-width: 768px) {
+    padding: 16px 24px 24px;
+  }
+}
+
+.footer {
+  margin-top: 48px;
+  margin-bottom: 16px;
+}
+
+.video {
+  display: block;
+}
+
+.slides .liveDemo {
+  margin-top: 48px;
+}
+
+.smallParagraph {
+  font-size: 13px;
+}

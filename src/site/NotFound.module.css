@@ -1,0 +1,24 @@
+.backgroundWrapper {
+  background: #000;
+  min-height: 100vh;
+  color: white;
+  padding: 24px 0 8px;
+}
+
+.content {
+  @media (min-width: 769px) {
+    text-align: center;
+  }
+}
+
+.header {
+  color: var(--yellow);
+  font-size: 36px;
+  font-weight: 900;
+  margin: 64px 0 24px;
+
+  @media (min-width: 769px) {
+    font-size: 60px;
+    margin-top: 128px;
+  }
+}

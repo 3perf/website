@@ -1,0 +1,28 @@
+.container {
+  font-size: 20px;
+}
+
+.image {
+  width: 100%;
+  max-width: 800px;
+
+  @media (max-width: 768px) {
+    margin: 0 -20px;
+    width: calc(100% + 20px * 2);
+  }
+}
+
+.title {
+  font-size: 2em;
+  line-height: 1.2;
+  margin-top: 32px;
+  margin-bottom: 16px;
+
+  @media (max-width: 768px) {
+    font-size: 1.5em;
+  }
+}
+
+.subtitle {
+  font-weight: normal;
+}

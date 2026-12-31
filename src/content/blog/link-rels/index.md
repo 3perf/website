@@ -22,7 +22,7 @@ date:
   modified: 2021-05-11T12:00:00
 ---
 
-There’re lots of ways to improve web performance (see [Web Performance 101](http://3perf.com/talks/web-perf-101) for a full overview). One of those ways is to preload content you’ll need later in advance. Prefetch a CSS file, prerender a full page, or resolve a domain ahead of time – and you won’t have to wait for it when it’s actually needed! Sounds cool.
+There’re lots of ways to improve web performance (see [Web Performance 101](/talks/web-perf-101/) for a full overview). One of those ways is to preload content you’ll need later in advance. Prefetch a CSS file, prerender a full page, or resolve a domain ahead of time – and you won’t have to wait for it when it’s actually needed! Sounds cool.
 
 What’s even cooler is that browsers have a simple built-in way to do all these things. There’re six `<link rel>` tags that instruct the browser to preload something:
 
@@ -134,7 +134,16 @@ It’s important to specify the `as` attribute – it helps the browser to prior
 
 **Priorities.** For different kinds of resources (styles, scripts, fonts, etc.), browsers typically assign different priorities. This allows for downloading the most important resources first. For a resource fetched with `<link rel="preload">`, browsers use the `as` attribute to determine its priority. For Chrome, see [the full table of Chrome priorities](https://docs.google.com/document/d/1bCDuq9H1ih9iNjgzyAL0gpwNFiEP4TZS-YLRp_RuMlc/edit#) for more details
 
-<blockquote class="twitter-tweet" data-conversation="none"><p lang="en" dir="ltr">2) How I find what to preload:<br><br>— Go to DevTools and run a performance recording of how the page loads<br>— Scroll through the Network section and find stuff that blocks page rendering but gets downloaded too late (= too much down in Network section). That’s usually CSS or JS<br><br>1/2 <a href="https://t.co/5Uem9U34jc">pic.twitter.com/5Uem9U34jc</a></p>&mdash; Ivan Akulov (@iamakulov) <a href="https://twitter.com/iamakulov/status/1080467599392206848?ref_src=twsrc%5Etfw">January 2, 2019</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+:::tweet{author="iamakulov" id="1080467599392206848" date="2019-01-02T14:15:24Z"}
+2\) How I find what to preload:
+
+— Go to DevTools and run a performance recording of how the page loads\
+— Scroll through the Network section and find stuff that blocks page rendering but gets downloaded too late (= too much down in Network section). That’s usually CSS or JS
+
+1/2
+
+![DevTools recording showing resources discovered late in the network waterfall.](./1080467599392206848.png)
+:::
 
 # prefetch
 

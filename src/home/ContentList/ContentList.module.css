@@ -1,0 +1,245 @@
+.section {
+  columns: 2 300px;
+  column-gap: 48px;
+}
+
+.sectionDateView {
+  margin-top: 64px;
+}
+
+.dateYearHeader {
+  margin: 48px 0 24px;
+  font-size: 36px;
+  font-weight: bold;
+  line-height: 1;
+  color: var(--yellow);
+
+  &:first-of-type {
+    margin-top: 0;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 28px;
+  }
+}
+
+.sectionHeader {
+  margin: 64px 0 32px;
+  font-size: 48px;
+  font-weight: bold;
+  line-height: 1;
+
+  @media (max-width: 768px) {
+    font-size: 36px;
+  }
+}
+
+.sortPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 64px 0 0;
+}
+
+.sortPill {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  margin: 0;
+  min-height: 31px;
+  padding: 6px 16px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  color: inherit;
+  transition: color 0.25s ease-out;
+
+  > span {
+    position: relative;
+    z-index: 1;
+  }
+
+  > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  > svg [data-pill-fill],
+  > svg [data-pill-stroke] {
+    transition:
+      fill 0.25s ease-out,
+      stroke 0.25s ease-out;
+  }
+
+  > svg [data-pill-fill] {
+    fill: transparent;
+  }
+
+  > svg [data-pill-stroke] {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.35);
+  }
+
+  &:hover > svg [data-pill-fill],
+  &:focus-within > svg [data-pill-fill] {
+    fill: rgba(255, 219, 1, 0.12);
+    transition: none;
+  }
+
+  &:hover > svg [data-pill-stroke],
+  &:focus-within > svg [data-pill-stroke] {
+    stroke: var(--yellow);
+    transition: none;
+  }
+}
+
+.sortInput {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sortLegend {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sortSwitcher {
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  > [data-sort-view='date'] {
+    display: none;
+  }
+
+  :global(#sort-content):checked ~ .sortPills label[for='sort-content'],
+  :global(#sort-date):checked ~ .sortPills label[for='sort-date'] {
+    color: #151515;
+  }
+
+  :global(#sort-content):checked
+    ~ .sortPills
+    label[for='sort-content']
+    > svg
+    [data-pill-fill],
+  :global(#sort-date):checked
+    ~ .sortPills
+    label[for='sort-date']
+    > svg
+    [data-pill-fill] {
+    fill: var(--yellow);
+  }
+
+  :global(#sort-content):checked
+    ~ .sortPills
+    label[for='sort-content']
+    > svg
+    [data-pill-stroke],
+  :global(#sort-date):checked
+    ~ .sortPills
+    label[for='sort-date']
+    > svg
+    [data-pill-stroke] {
+    stroke: var(--yellow);
+  }
+
+  :global(#sort-content):focus-visible ~ .sortPills label[for='sort-content'],
+  :global(#sort-date):focus-visible ~ .sortPills label[for='sort-date'] {
+    outline: 2px solid var(--yellow);
+    outline-offset: 2px;
+  }
+
+  :global(#sort-date):checked ~ [data-sort-view='content'] {
+    display: none;
+  }
+
+  :global(#sort-date):checked ~ [data-sort-view='date'] {
+    display: block;
+  }
+}
+
+.itemSectionLabel {
+  font-size: 13px;
+  opacity: 0.65;
+  margin-bottom: 2px;
+}
+
+.itemLink {
+  display: block;
+  border: none;
+  margin-bottom: 32px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.itemTitle {
+  display: inline;
+  font-weight: bold;
+  color: var(--link-color);
+  text-decoration: none;
+  cursor: pointer;
+  border-bottom: 1px solid;
+  border-color: var(--link-border-color);
+  transition:
+    color 0.25s ease-out,
+    border-color 0.25s ease-out;
+
+  .itemLink:hover &,
+  .itemLink:focus &,
+  .itemLink:active & {
+    color: var(--link-active-color);
+    border-color: var(--link-active-border-color);
+    transition: none;
+  }
+}
+
+.itemImage {
+  &.belowTitle {
+    margin-top: 12px;
+  }
+}
+
+.itemDescription {
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.badgeImage {
+  display: block;
+  margin-top: 8px;
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  background-size: 100px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  vertical-align: middle;
+}

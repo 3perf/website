@@ -1,0 +1,5 @@
+:where(.container) {
+  display: inline-block;
+  overflow: hidden;
+  line-height: 0;
+}

@@ -1,0 +1,22 @@
+---
+import Layout from '../site/Layout/Layout.astro';
+import layout from '../site/Layout/Layout.module.css';
+import styles from '../site/NotFound.module.css';
+import { LogoKind } from '../site/Logo/Logo';
+import Nav from '../site/Nav/Nav';
+---
+
+<Layout>
+  <title slot="head">Not Found · PerfPerfPerf</title>
+
+  <div class={styles.backgroundWrapper}>
+    <div class={layout.pageWidth}>
+      <Nav logoKind={LogoKind.White} lightLinks />
+
+      <div class={styles.content}>
+        <h1 class={styles.header}>Not Found :’(</h1>
+        <p>Oh well. Damn computers, amirite?</p>
+      </div>
+    </div>
+  </div>
+</Layout>

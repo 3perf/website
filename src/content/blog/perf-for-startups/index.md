@@ -86,4 +86,4 @@ To avoid this, pick a day every 3-6 months to analyze your app bundle and unders
 
 - Use these practices if you don’t have time to invest into performance
 
-- And check out [Web Performance 101](/talks/web-perf-101) if you want to learn more
+- And check out [Web Performance 101](/talks/web-perf-101/) if you want to learn more

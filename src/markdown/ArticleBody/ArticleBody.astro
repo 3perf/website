@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { renderArticle } from '../renderArticle';
+
+interface Props {
+  entry: CollectionEntry<'blog' | 'legal'>;
+}
+
+const html = await renderArticle(
+  await Astro.slots.render('default'),
+  Astro.props.entry.filePath!,
+);
+---
+
+<Fragment set:html={html} />

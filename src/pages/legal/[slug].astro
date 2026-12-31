@@ -1,0 +1,53 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ArticleBody from '../../markdown/ArticleBody/ArticleBody.astro';
+import Layout from '../../site/Layout/Layout.astro';
+import Nav from '../../site/Nav/Nav';
+import Footer from '../../site/Footer/Footer';
+import layout from '../../site/Layout/Layout.module.css';
+import styles from '../../legal/Legal.module.css';
+
+export async function getStaticPaths() {
+  return (await getCollection('legal')).map((page) => ({
+    params: { slug: page.id },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: CollectionEntry<'legal'>;
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+---
+
+<Layout>
+  <Fragment slot="head">
+    <title>{page.data.title} · PerfPerfPerf</title>
+    <meta name="robots" content="noindex" />
+  </Fragment>
+
+  <div class={layout.pageWidth}>
+    <Nav className={styles.nav} />
+
+    <header class={styles.header}>
+      <h1 class={styles.title}>{page.data.title}</h1>
+    </header>
+
+    <article class={styles.content}>
+      <div>
+        <ArticleBody entry={page}>
+          <Content />
+        </ArticleBody>
+      </div>
+    </article>
+
+    <div class={styles.relatedLinks}>
+      All legal stuff: <a href="/legal/terms/">Terms and Conditions</a> ·{' '}
+      <a href="/legal/privacy/">Privacy Policy</a>
+    </div>
+
+    <Footer className={styles.footer} license={false} />
+  </div>
+</Layout>

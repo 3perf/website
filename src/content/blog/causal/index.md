@@ -19,30 +19,27 @@ date:
 
 Sometimes, Causal models get huge, which raises challenges in keeping them fast. One of these challenges is UI interactions. For example, in a huge model, if you opened the Categories pane and tried to fill several values in a row, you’d notice how the UI gets pretty laggy:
 
-![{caption:"It might be hard to see when the app is laggy in this video. To make it easier, keep an eye on the “Frame Rate” popup in the top left corner – when it’s red or yellow, the main thread is frozen. (By the way, this is a built-in Chrome DevTools feature! You could enable it in DevTools → More Tools → Rendering → Frame Rendering Stats.)", presentationWidth:2880, presentationHeight: 1800}](./image1.mp4)
+::video[It might be hard to see when the app is laggy in this video. To make it easier, keep an eye on the “Frame Rate” popup in the top left corner – when it’s red or yellow, the main thread is frozen. (By the way, this is a built-in Chrome DevTools feature! You could enable it in DevTools → More Tools → Rendering → Frame Rendering Stats.)]{src="./image1.mp4" width="2880" height="1800"}
 
 Here’s how PerfPerfPerf helped Causal to speed up this interaction by almost 4× – with nearly every optimization changing just a few lines.
 
-```toc
-# This code block gets replaced with the TOC
-header: Contents
-```
+::toc
 
 # Profiling The Interaction
 
 To optimize the interaction, we need to figure out what makes it slow. My go-to tool for that is Chrome DevTools:
 
-![{caption:"Open Chrome DevTools → Performance. Click record. Update one value. Wait a bit, and stop the recording."}](./image2.png)
+::image[Open Chrome DevTools → Performance. Click record. Update one value. Wait a bit, and stop the recording.]{src="./image2.png"}
 
 There’s a lot of stuff in the recording, so it might be confusing if you’re seeing it for the first time. But that’s okay! What we need to pay attention to is just two areas:
 
-![{caption:"The top area (the CPU row) shows when the page was busy. The bottom area (the Main pane) shows <em>why</em> the page was busy."}](./image3.png)
+::image[The top area (the CPU row) shows when the page was busy. The bottom area (the Main pane) shows _why_ the page was busy.]{src="./image3.png"}
 
 So what’s going on here? If you go through the recording and click through a bunch of rectangles, you’ll notice some patterns:
 
 - **There are a lot of React renders.** Specifically, every rectangle called `performSyncWorkOnRoot` is (roughly) a function that starts a React render cycle. And there are lots of them (precisely, 1325):
 
-  ![{caption:"To search for a function name, press ⌘+F (or, if not using macOS, Ctrl+F). DevTools will highlight the first found match, and you can jump to the next ones."}](./image4.png)
+  ::image[To search for a function name, press ⌘+F (or, if not using macOS, Ctrl+F). DevTools will highlight the first found match, and you can jump to the next ones.]{src="./image4.png"}
 
 - **Most of these React renders are caused by AG Grid.** [AG Grid](https://www.ag-grid.com/) is a library that Causal uses to render tables/grids:
 
@@ -74,7 +71,7 @@ Across the recording, four chunks of JavaScript start with `GridApi.refreshServe
 Down the flame chart, these chunks of JavaScript cause many React rerenders. To figure out which components are being rendered, let’s scroll down and hunt for component names.
 :::
 
-![{scrollable:{height:600}}](./image10.png)
+::image{src="./image10.png" scrollHeight="600"}
 
 :::note
 **Why not use React Profiler?** Another way to see which components are rendered is to record a trace [in React Profiler](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=en). However, when you have a lot of rerenders, matching that trace with the DevTools Performance trace is hard – and if you make a mistake, you’ll end up optimizing the wrong rerenders.
@@ -86,7 +83,7 @@ If you click through the component names in the recording, you’ll realize ever
 
 Why do these components render? To answer that, let’s [switch to React Profiler](https://twitter.com/iamakulov/status/1417122098267312133) and find these components there:
 
-![{caption:"Open the React Profiler and <a href="https://share.cleanshot.com/ICgcZg">enable “Record why each component rendered while profiling.”</a> Then, click “Record” → update a variable → wait a bit → stop the recording → find any <code>RowContainerComp</code> in the recording. This isn’t perfect (you might pick up a wrong rerender) but is mostly precise."}](./image12.png)
+::image[Open the React Profiler and [enable “Record why each component rendered while profiling.”](https://share.cleanshot.com/ICgcZg) Then, click “Record” → update a variable → wait a bit → stop the recording → find any `RowContainerComp` in the recording. This isn’t perfect (you might pick up a wrong rerender) but is mostly precise.]{src="./image12.png"}
 
 :::note
 **Why use React Profiler this time?** This time, we _are_ using React Profiler. We’ve learned the component names, so we don’t need to match the trace with the DevTools performance pane anymore.
@@ -96,7 +93,7 @@ Other ways to learn why a component rerenders are [why-did-you-render](https://g
 
 As we see, `RowContainerComp` components rerender because their hook 2 changed. To find that hook, let’s switch from the Profiler to the Components pane – and match component hooks [with the source code](https://github.com/ag-grid/ag-grid/blob/760be3ac7b86716780f58645e8113720f2f63bc2/community-modules/react/src/reactUi/rows/rowContainerComp.tsx):
 
-![{scrollable:{height:600}}](./image13.png)
+::image{src="./image13.png" scrollHeight="600"}
 
 Hook no. 2 is this:
 
@@ -146,7 +143,7 @@ We’re rerendering (💥) the component twice just to update hook no. 2! This i
 So why don’t we make AG Grid do this? Using [`yarn patch`](https://yarnpkg.com/cli/patch), let’s patch the `@ag-grid-community/react` package to eliminate the extra render:
 :::
 
-![{caption:"<a href='https://gist.github.com/6762c0e25368d57bb8b8bd334a14cd6d'>Full patch</a>. We’ve notified the AG Grid team – unfortunately, they’re not accepting PRs from the community."}](./image17.png)
+::image[[Full patch](https://gist.github.com/6762c0e25368d57bb8b8bd334a14cd6d). We’ve notified the AG Grid team – unfortunately, they’re not accepting PRs from the community.]{src="./image17.png"}
 
 This alone cuts the number of rerenders in half – and, because `RowContainerComp` is rendered outside `GridApi.refreshServerSide()` calls too, shaves off around 15-20% of the execution time.
 
@@ -636,9 +633,9 @@ If we do that and record a new trace, we’ll discover that parsing was successf
 
 However, weirdly, the overall JS cost will increase. That’s because the main thread and the worker thread will add two new flat 400-6000ms long chunks of JavaScript:
 
-![{caption:"Worker thread"}](./image29.png)
+::image[Worker thread]{src="./image29.png"}
 
-![{caption:"Main thread"}](./image30.png)
+::image[Main thread]{src="./image30.png"}
 
 It turns out that moving stuff to a web worker isn’t free. Whenever you pass data from and to a web worker, the browser [has to serialize and deserialize it](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm). Typically, this is cheap; however, for large objects, this may take some time. For Causal, because the model was so large, this took longer than actually parsing the model!
 
@@ -650,13 +647,13 @@ Unfortunately, this optimization didn’t work for Causal. Instead, as an experi
 
 So, how much did these optimizations help? In our test model with ~100 categories, implementing the optimizations (and enabling selective data loading) reduces the JavaScript cost by almost four times 🤯
 
-![{caption:"Before (median run out of 5)"}](./image32.png)
+::image[Before (median run out of 5)]{src="./image32.png"}
 
-![{caption:"After (median run out of 5)"}](./image33.png)
+::image[After (median run out of 5)]{src="./image33.png"}
 
 With these optimizations, updating category cells becomes a much smoother experience:
 
-![](./image34.mp4)
+::video{src="./image34.mp4"}
 
 :::sidenote[Yellow/red = main thread is busy. Blue = main thread is free.]
 We still have chunks of yellow/red in the recording, but they’re much smaller – and interwined with blue!

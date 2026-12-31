@@ -1,0 +1,397 @@
+.nav {
+  margin-top: 24px;
+  margin-bottom: 56px;
+  font-size: 16px;
+}
+
+.header {
+  margin-bottom: 40px;
+}
+
+.topMeta {
+  margin-top: 16px;
+}
+
+.bottomMeta {
+  margin-top: 32px;
+}
+
+.title {
+  margin: 0;
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1;
+
+  @media (max-width: 768px) {
+    font-size: 40px;
+  }
+}
+
+.mailchimpSubscribe {
+  margin: 48px -24px;
+  max-width: 600px;
+  padding: 16px 24px;
+  border-radius: 4px;
+  background: var(--light-yellow);
+}
+
+.relatedTalks {
+  margin: 56px 0 0;
+}
+
+.footer {
+  margin-top: 48px;
+  margin-bottom: 16px;
+}
+
+:where(.content) :is(ol, ul, figure) {
+  margin: 0;
+}
+
+.content {
+  font-family: system-ui, sans-serif;
+  max-width: 600px;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Bricolage Grotesque Variable', sans-serif;
+    margin-top: 2em;
+  }
+
+  h1 {
+    font-size: 32px;
+    font-weight: 900;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  :global(.media-container) img,
+  :global(.media-container) video {
+    /* clamp(100%, 80vw, 900px) won’t work for scrollable images.
+     * In scrollable images on wide screens,
+     * 100% is more than 900px, and clamp() returns 100% */
+    width: min(max(100%, 80vw), 900px);
+    height: auto;
+  }
+
+  :global(.media-container) img {
+    border-radius: 2px;
+  }
+
+  /* Caption links stay inline. Only the image link fills the figure. */
+  :global(.media-container) > a {
+    display: block;
+    border-bottom: none;
+  }
+
+  :global(.media-container_border) img,
+  :global(.media-container_border) video {
+    outline: 1px solid rgba(0, 0, 0, 0.05);
+    outline-offset: -1px;
+  }
+
+  :global(.sidenote__aside) :global(.media-container) img,
+  :global(.note) :global(.media-container) img {
+    width: 100%;
+  }
+
+  :global(.media-container__caption) {
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 4px;
+
+    em {
+      font-style: normal;
+    }
+  }
+
+  :global(.media-container_scrollable) {
+    width: 100vw;
+    overflow-x: auto;
+    margin-left: -20px;
+    margin-right: -20px;
+    padding-left: 20px;
+    padding-right: 20px;
+
+    /* On mobile, make it more obvious that image content is scrollable */
+    &::-webkit-scrollbar {
+      height: 4px;
+      background: #eee;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 4px;
+    }
+  }
+
+  ol,
+  ul {
+    padding-left: 32px;
+  }
+
+  p + :global(.list_compact),
+  :global(.list_compact) + p {
+    margin-top: 8px;
+  }
+
+  :global(.list_compact) li + li {
+    margin-top: 0;
+  }
+
+  /* A spread list keeps its nested lists spread too. */
+  :global(.list_spread) li + li {
+    margin-top: 16px;
+  }
+
+  :global(.code-block) {
+    overflow-x: auto;
+    margin-inline: -16px;
+    padding: 8px 16px;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 2px;
+
+    > pre {
+      margin: 0;
+    }
+
+    > pre > code {
+      padding: 0;
+      background: unset;
+    }
+
+    &[data-word-wrap] {
+      > pre,
+      > pre > code {
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+      }
+    }
+  }
+
+  code[class*='language-'],
+  pre[class*='language-'] {
+    text-align: left;
+    word-spacing: normal;
+    word-break: normal;
+    word-wrap: normal;
+    -moz-tab-size: 2;
+    -o-tab-size: 2;
+    tab-size: 2;
+    hyphens: none;
+  }
+
+  pre[class*='language-'] {
+    white-space: pre;
+  }
+
+  pre[class*='language-']::selection,
+  pre[class*='language-'] ::selection,
+  code[class*='language-']::selection,
+  code[class*='language-'] ::selection {
+    text-shadow: none;
+    background: #b3d4fc;
+  }
+
+  :global(.token.comment),
+  :global(.token.prolog),
+  :global(.token.doctype),
+  :global(.token.cdata) {
+    color: slategray;
+  }
+
+  :global(.token.punctuation) {
+    color: #999;
+  }
+
+  :global(.namespace) {
+    opacity: 0.7;
+  }
+
+  :global(.token.property),
+  :global(.token.tag),
+  :global(.token.boolean),
+  :global(.token.number),
+  :global(.token.constant),
+  :global(.token.symbol),
+  :global(.token.deleted) {
+    color: #905;
+  }
+
+  :global(.token.selector),
+  :global(.token.attr-name),
+  :global(.token.string),
+  :global(.token.char),
+  :global(.token.builtin),
+  :global(.token.inserted) {
+    color: #690;
+  }
+
+  :global(.token.operator),
+  :global(.token.entity),
+  :global(.token.url),
+  :global(.language-css) :global(.token.string),
+  :global(.style) :global(.token.string) {
+    color: #9a6e3a;
+  }
+
+  :global(.token.atrule),
+  :global(.token.attr-value),
+  :global(.token.keyword) {
+    color: #07a;
+  }
+
+  :global(.token.function),
+  :global(.token.class-name) {
+    color: #dd4a68;
+  }
+
+  :global(.token.regex),
+  :global(.token.important),
+  :global(.token.variable) {
+    color: #e90;
+  }
+
+  :global(.token.important),
+  :global(.token.bold) {
+    font-weight: bold;
+  }
+
+  :global(.token.italic) {
+    font-style: italic;
+  }
+
+  :global(.token.entity) {
+    cursor: help;
+  }
+
+  @media (min-width: 1025px) {
+    :global(.sidenote) {
+      display: flex;
+      align-items: baseline;
+      width: calc(100% + 300px + 48px);
+    }
+
+    :global(.sidenote__body) {
+      width: calc(100% - 300px - 48px);
+    }
+
+    :global(.sidenote__aside) {
+      margin-left: 48px;
+      width: 300px;
+      font-size: 13px;
+      /* Set height to 0 to avoid pushing primary content down */
+      height: 0;
+    }
+
+    :global(.sidenote__remark) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    :global(.sidenote__aside) {
+      margin: 8px 0 0;
+      font-size: 13px;
+    }
+  }
+
+  :global(.toc) {
+    background: var(--light-yellow);
+    width: fit-content;
+    margin: 32px -16px;
+    padding: 16px 40px 24px 16px;
+    font-size: 13px;
+    border-radius: 2px;
+    font-family: 'Bricolage Grotesque Variable', sans-serif;
+
+    ul {
+      padding-left: 24px;
+      list-style: none;
+    }
+
+    li {
+      margin-top: 8px;
+    }
+
+    > ul {
+      padding-left: 0;
+    }
+
+    > ul > li:first-child {
+      margin-top: 0;
+    }
+  }
+
+  :global(.toc__header) {
+    margin: 0 0 8px;
+    font-size: 26px;
+  }
+
+  :global(.note) {
+    background: var(--light-yellow);
+    margin: 16px -16px;
+    padding: 8px 16px;
+    font-size: 13px;
+    border-radius: 2px;
+
+    > :global(.code-block):last-child {
+      /* Remove the extra spacing between the code-block’s bottom border
+         and .note’s one. */
+      margin-bottom: -8px;
+    }
+  }
+
+  blockquote:not(:global(.sidenote__aside)):not(:global(.note)) {
+    position: relative;
+    margin: 16px 0;
+    border-left: #333 5px solid;
+    padding-left: 24px;
+
+    &::before {
+      content: '“';
+      position: absolute;
+      left: -16px;
+      top: 0;
+      display: block;
+      height: 30px;
+      overflow: hidden;
+      line-height: 40px;
+      font-size: 60px;
+      font-weight: 900;
+      color: #333;
+      background: white;
+    }
+  }
+
+  mark {
+    background: var(--light-yellow);
+  }
+
+  hr {
+    margin-top: 32px;
+    margin-bottom: 32px;
+    border: none;
+    position: relative;
+
+    &::after {
+      content: '· · ·';
+      text-align: center;
+      width: 100%;
+      display: block;
+      color: #999;
+      letter-spacing: 5px;
+      user-select: none;
+    }
+  }
+}

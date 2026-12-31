@@ -30,14 +30,15 @@ And [_slow app_ means _worse business_](https://wpostats.com/).
 
 Today, let’s take a look at [Notion](https://www.notion.so) – an advanced note-taking web app. Notion is a great product, but one thing customers complain about is its startup time:
 
-https://twitter.com/aniketmandle11/status/1256659106464698368
+:::tweet{author="aniketmandle11" id="1256659106464698368" date="2020-05-02T18:57:33Z"}
+Notion app and my laptop OS take the same time to boot.
+
+Beautiful application but it's tooooo slow😔
+:::
 
 Notion [shipped tremendous speed enhancements recently](https://twitter.com/NotionHQ/status/1228074819784073216), but there’s still a lot of space to improve. Let’s reverse-engineer it and see what else can be optimized!
 
-```toc
-# This code block gets replaced with the TOC
-header: Contents
-```
+::toc
 
 # How Notion loads
 
@@ -59,11 +60,11 @@ and run a WebPageTest audit over it. (This works because public pages run the sa
 
 WebPageTest returns a lot of useful information, but the most interesting part is [the loading waterfall](https://webpagetest.org/result/200418_KE_d8c556d0fa8e60a79cd2370f224b3ad7/1/details/#waterfall_view_step1):
 
-![{scrollable:{height:600}}](./waterfall.png)
+::image{src="./waterfall.png" scrollHeight="600"}
 
 Woah, that’s a lot of info. What’s going on there?
 
-![{scrollable:{height:410}}](./waterfall-explained.png)
+::image{src="./waterfall-explained.png" scrollHeight="410"}
 
 Here’s what’s going on:
 
@@ -89,7 +90,7 @@ Here’s what’s going on:
 
 6.2 seconds for a desktop computer is quite a lot. However, with a medium-tier phone like Nexus 5, this time [increases to 12.6 seconds](https://webpagetest.org/video/compare.php?tests=200420_7E_24739856690fea9cbdadeea3e0b934a2-r%3A1-c%3A0&thumbSize=200&ival=100&end=visual). Here’s how that feels:
 
-![{sources:[{src:"./notion-video.webm", type:"video/webm"}]}](./notion-video.mp4)
+::video{src="./notion-video.mp4" webm="./notion-video.webm"}
 
 Let’s see how we can improve it.
 
@@ -107,7 +108,7 @@ For Notion, processing performance is even more significant. It’s easy to avoi
 
 On our test Nexus 5, executing `vendor` and `app` bundles takes 4.9 seconds. This whole time, the page – and the app – stay non-interactive and empty:
 
-![{scrollable:{height:240}}](./waterfall-nexus-js.png)
+::image{src="./waterfall-nexus-js.png" scrollHeight="240"}
 
 What’s happening there? WebPageTest doesn’t record JS traces, but if we go to DevTools and run a local audit, we’ll see this:
 
@@ -405,13 +406,21 @@ Turns out, [this is a common issue](https://twitter.com/iamakulov/status/1225069
 
 How to solve it? Run `yarn why core-js` to figure out what depends on the remaining two versions. And either remove/reconfigure dependencies that bundle extra `core-js` versions; or deduplicate all three versions into one using webpack’s [`resolve.alias`](https://webpack.js.org/configuration/resolve/#resolvealias):
 
-https://twitter.com/iamakulov/status/1262391881364897796
+:::tweet{author="iamakulov" id="1262391881364897796" date="2020-05-18T14:37:33Z"}
+Okay, let’s talk about bundle duplicates.
+
+A common issue in JS bundles is duplicated dependencies. E.g., lodash, core-js, some polyfill libs are frequently bundled multiple times.
+
+Here’s how to detect and solve this issue: a thread ⬇
+
+![Bundle duplicates highlighted on a bundle treemap.](./1262391881364897796.jpg)
+:::
 
 # Optimize the loading waterfall
 
 Let’s take another look at [how Notion is loading](https://webpagetest.org/result/200418_KE_d8c556d0fa8e60a79cd2370f224b3ad7/1/details/#waterfall_view_step1):
 
-![{scrollable:{height:620}}](./waterfall-explained-full.png)
+::image{src="./waterfall-explained-full.png" scrollHeight="620"}
 
 A few things are striking the attention here:
 
@@ -438,7 +447,7 @@ Third parties are scripts from other domains we add for ads, analytics, or simil
 In Notion, third parties (Intercom, Segment, and Amplitude) hurt performance by executing JavaScript and blocking the main thread when it’s most needed – when the app is still initializing. If we block them in WebPageTest, our Nexus 5 [will render the content a whole second earlier](https://webpagetest.org/video/compare.php?tests=200509_WD_694540be3e401cb9c7ee047049645625-l%3AWith+third+parties%2C200509_CQ_e1f940ff9233f0936af303918df8e298-l%3AWithout+third+parties&thumbSize=200&ival=100&end=visual):
 :::
 
-![{sources:[{src:"./third-parties.webm", type:"video/webm"}]}](./third-parties.mp4)
+::video{src="./third-parties.mp4" webm="./third-parties.webm"}
 
 In the real life, we can’t simply remove all the Notion third parties. But we can defer them – like this:
 
@@ -484,7 +493,7 @@ However, note that this makes analytics invisible for synthetic tests (like Ligh
 
 In Notion, before the page is rendered, the browser has to send 9 requests to the API:
 
-![{scrollable:{height:200}}](./waterfall-api.png)
+::image{src="./waterfall-api.png" scrollHeight="200"}
 
 Each request may take from 70 ms (in case of [a cable connection](https://webpagetest.org/result/200418_KE_d8c556d0fa8e60a79cd2370f224b3ad7/1/details/#waterfall_view_step1)) to 300-500 ms (in case of [a 4G connection and a medium-tier phone](https://webpagetest.org/result/200420_7E_24739856690fea9cbdadeea3e0b934a2/1/details/#waterfall_view_step1)). And some of these requests seem sequential – they aren’t sent before previous requests complete.
 
@@ -571,7 +580,25 @@ Notion doesn’t set the `Cache-Control` header on its responses. This doesn’t
 
 To avoid this, set the proper `Cache-Control` header on bundle assets and API responses:
 
-https://twitter.com/iamakulov/status/1259763674409033735
+::::tweet{author="iamakulov" id="1259763674409033735" date="2020-05-11T08:33:59Z"}
+This is how you typically do caching BTW:
+
+For API responses (like /api/user): prevent caching\
+→ Cache-Control: max-age=0, no-store
+
+For hashed assets (like /static/bundle-ab3f67.js): cache for as long as possible\
+→ Cache-Control: max-age=31556952, immutable
+
+:::tweet{author="iamakulov" id="1259759178446487553" date="2020-05-11T08:16:07Z"}
+PSA: always set the Cache-Control (or Expires) header on your responses.
+
+If you don’t, browsers will cache responses based on their internal heuristics. And this could result in an unexpected behavior.
+
+[paulcalvano.com/index.php/2018/03/1…](https://paulcalvano.com/index.php/2018/03/14/http-heuristic-caching-missing-cache-control-and-expires-headers-explained/)
+
+![Chrome and WebKit use 10% of the time since Last-Modified. Firefox caps the same heuristic at one week.](./1259759178446487553.jpg)
+:::
+::::
 
 ## Loading skeleton
 
@@ -603,7 +630,17 @@ In total, based on this (very rough) calculation, <mark>we save 3.9 out of 12.6 
 
 It turns out, almost every app has low-hanging fruits that could be implemented just by tuning the bundler configuration and doing a few precise code changes. If you read this far and liked this case study, consider spreading the word about it:
 
-https://twitter.com/iamakulov/status/1262729442159443973
+:::tweet{author="iamakulov" id="1262729442159443973" date="2020-05-19T12:58:54Z"}
+Finally published the article I’ve been working on for the past 3 weeks!
+
+📝 Case study: Analyzing Notion app performance
+
+Or how to make a React app load ~30% faster – just by tuning some configs and delaying some scripts.
+
+→ [3perf.com/blog/notion/](https://3perf.com/blog/notion/)
+
+![Notion desktop app showing the Job Board page.](./1262729442159443973.jpg)
+:::
 
 <br>
 

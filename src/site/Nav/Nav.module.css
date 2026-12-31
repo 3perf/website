@@ -1,0 +1,41 @@
+.container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.logo {
+  display: block;
+  height: 50px;
+  width: 50px;
+  user-select: none;
+}
+
+.itemsWrapper {
+  flex: 1 0 auto;
+  max-width: calc(100% - 24px);
+
+  &.light {
+    color: white;
+    --link-color: white;
+    --link-border-color: rgba(255, 255, 255, 0.25);
+  }
+}
+
+.items {
+  display: flex;
+  gap: 3px 12px;
+  flex-wrap: wrap;
+}
+
+.blockLink {
+  display: block;
+  border: none;
+}
+
+.secondaryItems {
+  @media (min-width: 769px) {
+    margin-left: auto;
+  }
+}

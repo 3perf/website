@@ -1,0 +1,120 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  --yellow: #ffdb01;
+  --light-yellow: #fffae0;
+  font-family: 'Bricolage Grotesque Variable', sans-serif;
+  overflow-x: hidden;
+  --link-color: #06c;
+  --link-border-color: rgba(0, 102, 204, 0.25);
+  --link-active-color: #d04000;
+  --link-active-border-color: rgba(208, 64, 0, 0.25);
+}
+
+body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+  cursor: pointer;
+  border-bottom: 1px solid;
+  border-color: var(--link-border-color);
+  transition:
+    color 0.25s ease-out,
+    border-color 0.25s ease-out;
+}
+
+a:hover,
+a:focus,
+a:active {
+  color: var(--link-active-color);
+  border-color: var(--link-active-border-color);
+  transition: none;
+}
+
+code {
+  font-family:
+    'Fira Code', Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+  background: rgba(0, 0, 0, 0.06);
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+p {
+  margin: 0;
+
+  & + & {
+    margin-top: 16px;
+  }
+}
+
+li {
+  margin: 0;
+
+  & + & {
+    margin-top: 16px;
+  }
+}
+
+article :is(h1, h2, h3, h4, h5, h6)[id] {
+  position: relative;
+
+  > :global(.anchor) {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    width: 1.5em;
+    height: 1lh;
+    display: grid;
+    place-items: center;
+    border: none;
+    text-align: center;
+    color: #ccc;
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+    transition:
+      opacity 0.15s ease-out,
+      transform 0.15s ease-out;
+
+    &::before {
+      content: '#';
+    }
+
+    @media (max-width: 1056px) {
+      width: 20px;
+
+      &::before {
+        font-size: 16px;
+      }
+    }
+  }
+
+  &:hover > :global(.anchor),
+  > :global(.anchor):focus {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+    transition: none;
+  }
+}
+
+.pageWidth {
+  margin: 0 auto;
+  max-width: 1000px;
+  width: 100%;
+  padding: 0 20px;
+
+  @media print {
+    max-width: none;
+  }
+}

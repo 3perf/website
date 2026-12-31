@@ -1,0 +1,37 @@
+.mailchimpForm {
+  margin-top: 16px;
+}
+
+.mailchimpInput {
+  margin-right: 16px;
+  margin-bottom: 8px;
+  height: 32px;
+  border: none;
+  border-radius: 2px;
+  padding: 0 12px;
+  font-size: inherit;
+  font-family: inherit;
+}
+
+.mailchimpSubmit {
+  cursor: pointer;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 2px;
+  font-size: inherit;
+  font-family: inherit;
+  background: var(--yellow);
+  color: black;
+  border: none;
+
+  &:hover,
+  &:focus,
+  &:active {
+    background: #ffe967;
+  }
+}
+
+.hiddenDiv {
+  position: absolute;
+  left: -5000px;
+}

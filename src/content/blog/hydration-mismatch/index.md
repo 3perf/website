@@ -32,7 +32,7 @@ Let’s talk about why this happens. To do so, here are three facts (some of whi
 
 If you use web fonts (and [`font-display: swap`](https://developer.chrome.com/docs/performance/insights/font-display)), as the page loads, you’d regularly see text shift like this:
 
-![{maxWidth: 300, border: true, presentationWidth: 1000, presentationHeight: 1500}](./assets/webpage-loading-example.mp4)
+::video{src="./assets/webpage-loading-example.mp4" width="1000" height="1500" maxWidth="300" border}
 
 This is super common, and it happens because the same characters have [different physical sizes in different fonts](https://tonsky.me/blog/font-size/). So when a web font loads, a text element would often get a few pixels larger or smaller.
 
@@ -48,7 +48,7 @@ Largest Contentful Paint (LCP) measures how long it takes for the largest elemen
 
 Crucially, the browser only compares sizes when new elements are added. If an existing element becomes larger, the browser [ignores that](https://web.dev/articles/lcp#how-are-element-layout-size-changes-handled):
 
-![{clickable: true, caption: 'Click to enlarge', alt: 'A loading timeline of a “CurrentTime.com” page showing the clock at 10:09. When the text first becomes visible it’s 411×171 px (70,281 px²) and becomes the LCP candidate. After the web font loads, the same text grows to 411×180 px (73,980 px²), but because browsers don’t track size changes to existing elements, no new LCP candidate is recorded.'}](assets/lcp-candidates-without-mismatch.png)
+::image[Click to enlarge]{src="assets/lcp-candidates-without-mismatch.png" alt="A loading timeline of a “CurrentTime.com” page showing the clock at 10:09. When the text first becomes visible it’s 411×171 px (70,281 px²) and becomes the LCP candidate. After the web font loads, the same text grows to 411×180 px (73,980 px²), but because browsers don’t track size changes to existing elements, no new LCP candidate is recorded." clickable}
 
 ## Fact 3: Hydration Mismatches Force a New DOM
 
@@ -68,7 +68,7 @@ You might see where this is going.
 
 What happens when we have a) a text block that was small but became larger, and b) a hydration mismatch that remounted that text? Right – LCP goes up:
 
-![{clickable: true, caption: 'Click to enlarge', alt: 'The same loading timeline, but now hydration finds a mismatch (10:09 ≠ 10:10) and re-mounts the clock text as a brand-new DOM node at 411×180 px (73,980 px²). Because it’s a new element larger than the previous candidate, the browser records it as a new LCP candidate — pushing LCP all the way to the moment hydration completes.'}](assets/lcp-candidates-with-mismatch.png)
+::image[Click to enlarge]{src="assets/lcp-candidates-with-mismatch.png" alt="The same loading timeline, but now hydration finds a mismatch (10:09 ≠ 10:10) and re-mounts the clock text as a brand-new DOM node at 411×180 px (73,980 px²). Because it’s a new element larger than the previous candidate, the browser records it as a new LCP candidate — pushing LCP all the way to the moment hydration completes." clickable}
 
 Ouch!
 

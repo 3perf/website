@@ -1,0 +1,10 @@
+/* Space direct prose children and nested Markdown, leaving component internals alone. */
+.flow > :where(:not(br)) + *,
+.flow :where(
+  :global(.note),
+  :global(.sidenote__body),
+  blockquote:not(:global(.sidenote__aside)),
+  :global(.list_spread) > li
+) > :where(:not(br)) + * {
+  margin-block-start: var(--flow-space, 16px);
+}
